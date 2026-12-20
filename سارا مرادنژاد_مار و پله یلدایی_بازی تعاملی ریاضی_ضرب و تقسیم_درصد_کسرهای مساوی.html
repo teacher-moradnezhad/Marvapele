@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🍉 مار و پله یلدایی | ضرب، تقسیم، درصد و کسر</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yald-red:#c62828; --yald-red-dark:#8e0000;
+    --melon-green:#2e7d32; --gold:#ffd700; --cream:#fff8e1;
+    --ink:#2b0f1c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:'Vazirmatn',Tahoma,sans-serif; color:var(--cream);
+    background:
+      radial-gradient(circle at 15% 15%, rgba(255,215,0,.25), transparent 30%),
+      radial-gradient(circle at 85% 20%, rgba(230,57,70,.35), transparent 35%),
+      radial-gradient(circle at 50% 95%, rgba(46,125,50,.4), transparent 40%),
+      linear-gradient(160deg,#0d1b4c 0%,#3a0d14 45%,#1a237e 100%);
+    min-height:100vh; overflow-x:hidden;
+  }
+  button{font:inherit; cursor:pointer}
+  button:disabled{cursor:not-allowed; opacity:.5}
+  input,textarea{font:inherit}
+  :focus-visible{outline:4px solid var(--gold); outline-offset:3px}
+
+  /* ===== کسر با خط کسری زیبا ===== */
+  .frac{
+    display:inline-flex; flex-direction:column; align-items:center;
+    vertical-align:middle; margin:0 6px;
+    font-weight:900; line-height:1.05; font-size:1em;
+  }
+  .frac .num{
+    border-bottom:2.5px solid currentColor;
+    padding:0 6px 3px 6px; min-width:1.4em; text-align:center;
+  }
+  .frac .den{
+    padding:3px 6px 0 6px; min-width:1.4em; text-align:center;
+  }
+
+  /* ===== پس‌زمینه ===== */
+  .bg{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+  .bg .moon{
+    position:absolute; top:3%; left:50%; transform:translateX(-50%);
+    width:80px; height:80px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff8e1,#ffd700 65%,#ffb300);
+    box-shadow:0 0 40px rgba(255,215,0,.7), 0 0 80px rgba(255,215,0,.35);
+    animation:moonPulse 5s ease-in-out infinite;
+  }
+  @keyframes moonPulse{50%{box-shadow:0 0 60px rgba(255,215,0,.95), 0 0 120px rgba(255,215,0,.5);}}
+  .bg .star{position:absolute; color:#fff; opacity:.7; font-size:1rem; animation:twinkle 3s ease-in-out infinite;}
+  .bg .star:nth-child(2){top:5%; left:10%;}
+  .bg .star:nth-child(3){top:12%; right:12%; animation-delay:.8s;}
+  .bg .star:nth-child(4){top:24%; left:48%; animation-delay:1.4s;}
+  .bg .star:nth-child(5){top:38%; right:5%; animation-delay:2s;}
+  .bg .star:nth-child(6){top:62%; left:6%; animation-delay:.5s;}
+  .bg .star:nth-child(7){bottom:8%; right:10%; animation-delay:1.2s;}
+  @keyframes twinkle{0%,100%{opacity:.3; transform:scale(1);} 50%{opacity:1; transform:scale(1.3);}}
+
+  .shell{position:relative; z-index:2; padding:12px; max-width:1240px; margin:auto;}
+  .topbar{display:flex; justify-content:space-between; align-items:center; padding:4px 6px 14px; flex-wrap:wrap; gap:8px;}
+  .brand{font-family:'Noto Nastaliq Urdu',cursive; color:var(--gold); font-size:1.4rem; text-shadow:0 2px 0 #8e0000, 0 4px 6px rgba(0,0,0,.4);}
+  .teacher{
+    background:linear-gradient(90deg,#ffd700,#ff8a80,#e63946,#66bb6a,#ffd700);
+    background-size:300% 300%; animation:grad 6s linear infinite;
+    padding:6px 18px; border-radius:50px; font-weight:900; color:#3a0d14;
+    font-family:'Noto Nastaliq Urdu',cursive; font-size:1rem;
+    box-shadow:0 0 14px rgba(255,215,0,.8);
+  }
+  @keyframes grad{0%,100%{background-position:0% 50%;} 50%{background-position:100% 50%;}}
+
+  .surface{
+    background:rgba(255,248,225,.97); border:3px solid var(--gold);
+    border-radius:26px; color:var(--ink);
+    box-shadow:0 18px 55px rgba(0,0,0,.5), inset 0 0 20px rgba(255,215,0,.15);
+  }
+  .panel{padding:18px;}
+  [hidden]{display:none !important;}
+
+  h1,h2,h3{font-family:'Noto Nastaliq Urdu',cursive; color:var(--yald-red-dark); margin:0;}
+
+  .btn{
+    border:none; border-radius:16px; padding:11px 22px; font-weight:800; font-size:.95rem;
+    transition:transform .15s;
+  }
+  .btn:active{transform:translateY(2px);}
+  .btn-primary{background:linear-gradient(135deg,var(--yald-red),var(--yald-red-dark)); color:#fff; box-shadow:0 6px 0 #5d0000;}
+  .btn-yellow{background:linear-gradient(135deg,#ffd700,#ffb300); color:#3a0d14; box-shadow:0 6px 0 #8a6600;}
+  .btn-green{background:linear-gradient(135deg,#2e7d32,#1b5e20); color:#fff; box-shadow:0 6px 0 #0d3310;}
+  .btn-light{background:#fff5e1; color:#5d1f2b; border:2px solid #ffd700;}
+  .pill{
+    background:#fff5e1; color:#5d1f2b; border:2px solid #ffd700;
+    border-radius:14px; padding:8px 16px; font-weight:800; font-size:.9rem;
+  }
+  .pill.selected{background:var(--yald-red); color:#fff; border-color:var(--yald-red-dark);}
+
+  input[type=text], textarea{
+    width:100%; padding:10px 13px; border-radius:13px; border:2px solid #ffd700;
+    background:#fffdf5; color:var(--ink); font-weight:700;
+  }
+  input[type=text]:focus, textarea:focus{outline:none; border-color:var(--yald-red); box-shadow:0 0 0 3px rgba(198,40,40,.2);}
+
+  /* ===== صفحه شروع ===== */
+  .hero{display:grid; grid-template-columns:1fr 1fr; overflow:hidden;}
+  .hero-copy{padding:26px 22px; align-self:center;}
+  .eyebrow{
+    display:inline-block; background:linear-gradient(135deg,var(--yald-red),var(--melon-green));
+    color:#fff; border-radius:30px; padding:5px 16px; font-weight:900;
+    font-family:'Noto Nastaliq Urdu',cursive; margin-bottom:12px; font-size:1rem;
+  }
+  .hero-copy h1{font-size:1.7rem; line-height:1.5; margin:0 0 8px;}
+  .hero-copy p{color:#5d1f2b; font-weight:600; line-height:2; margin:8px 0;}
+  .hero-art{
+    display:flex; justify-content:center; align-items:center; min-height:280px; padding:10px;
+    background:radial-gradient(circle at 70% 20%, #ffd700 0 8%, transparent 9%),
+               linear-gradient(145deg,#1a237e,#8e0000 60%,#2e7d32);
+  }
+  .hero-art svg{width:90%; max-width:380px; filter:drop-shadow(0 12px 10px rgba(0,0,0,.5));}
+
+  /* ===== انتخاب جنسیت ===== */
+  .gender-row{display:flex; gap:8px; margin-top:6px;}
+  .gender-btn{
+    flex:1; padding:10px 8px; border-radius:12px; border:2px solid #ffd700;
+    background:#fff5e1; color:#5d1f2b; font-weight:800; font-size:.9rem;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    transition:all .15s;
+  }
+  .gender-btn.selected{background:var(--melon-green); color:#fff; border-color:#1b5e20;}
+
+  .tables{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:6px;}
+  .tchip{
+    border:2px solid #d9b96a; border-radius:10px; background:#fffdf5;
+    min-height:40px; font-weight:800; color:#5d1f2b; font-size:.95rem;
+  }
+  .tchip.selected{background:linear-gradient(135deg,#2e7d32,#1b5e20); color:#fff; border-color:#1b5e20;}
+
+  /* ===== بازی ===== */
+  .layout{display:grid; grid-template-columns:minmax(0,1fr) 310px; gap:16px; align-items:start;}
+  .board-wrap{
+    padding:10px;
+    background:linear-gradient(160deg,#1a237e,#8e0000 70%,#2e7d32);
+    border-radius:22px; border:3px solid var(--gold);
+    box-shadow:0 10px 28px rgba(0,0,0,.5), inset 0 0 30px rgba(0,0,0,.4);
+  }
+  .board{
+    position:relative; width:100%; aspect-ratio:1;
+    display:grid; grid-template-columns:repeat(10,1fr); grid-template-rows:repeat(10,1fr);
+    border:3px solid var(--gold); border-radius:14px;
+    overflow:hidden; isolation:isolate;
+    background:#fdf6e3; direction:ltr;
+  }
+  .cell{position:relative; border:1px solid rgba(120,70,20,.22); background:#fdf6e3;}
+  .cell:nth-child(4n+2){background:#fff3cd;}
+  .cell:nth-child(7n){background:#ffe0b2;}
+  .cell:nth-child(13n){background:#c8e6c9;}
+  .cell.end{background:radial-gradient(circle,#fff8e1,#ffd700);}
+  .cell-num{
+    position:absolute; top:2px; right:4px; font-size:clamp(7px,1.1vw,12px);
+    font-weight:900; color:#5d1f2b; z-index:2;
+  }
+  .cell.end .cell-num{color:#8e0000;}
+
+  .paths{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; overflow:visible;}
+  .tokens{position:absolute; inset:0; pointer-events:none; z-index:8;}
+
+  .champ-deco{
+    position:absolute; transform:translate(-50%,-50%); pointer-events:none;
+    z-index:4; width:7%; height:7%;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));
+    animation:champPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes champPulse{50%{transform:translate(-50%,-50%) scale(1.18);}}
+
+  .token{
+    position:absolute; width:7.5%; height:7.5%;
+    display:grid; place-items:center;
+    transition:left .22s ease, top .22s ease, opacity .2s;
+    transform:translate(-50%,-50%);
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.5));
+    z-index:9;
+  }
+  .token svg{width:100%; height:100%;}
+  .token.bounce{animation:bounce .5s ease;}
+  @keyframes bounce{50%{transform:translate(-50%,-83%) scale(1.2);}}
+  .token.climb{animation:climb .9s ease;}
+  @keyframes climb{50%{transform:translate(-50%,-65%) scale(1.18) rotate(-6deg);}}
+  .token.eat{animation:eat .9s ease;}
+  @keyframes eat{40%{transform:translate(-50%,-50%) scale(.7) rotate(25deg);}}
+
+  .dice{
+    width:110px; height:110px; margin:10px auto;
+    display:grid; place-items:center;
+  }
+  .dice svg{width:100%; height:100%; filter:drop-shadow(0 5px 8px rgba(0,0,0,.5));}
+  .dice.rolling{animation:spinDice .85s ease;}
+  @keyframes spinDice{
+    0%{transform:rotate(0) scale(1);}
+    30%{transform:rotate(240deg) scale(1.15);}
+    60%{transform:rotate(480deg) scale(1.2);}
+    100%{transform:rotate(720deg) scale(1);}
+  }
+
+  .player-card{
+    border:2px solid #ffd700; border-radius:14px; padding:10px;
+    background:#fffdf5; margin-top:8px;
+  }
+  .player-card.active{
+    border-color:var(--yald-red);
+    box-shadow:0 0 0 3px rgba(198,40,40,.35), inset 0 0 12px rgba(255,215,0,.2);
+  }
+  .dot{width:14px; height:14px; border-radius:50%; display:inline-block; margin-left:5px;}
+
+  /* ===== میوه تزئینی ===== */
+  .fruit-banner{
+    display:flex; justify-content:center; gap:12px;
+    padding:6px; margin-bottom:8px;
+  }
+  .fruit-banner svg{
+    width:60px; height:60px;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));
+    animation:floatFruit 3s ease-in-out infinite;
+  }
+  .fruit-banner svg:nth-child(2){animation-delay:1.5s;}
+  @keyframes floatFruit{
+    0%,100%{transform:translateY(0) rotate(0);}
+    50%{transform:translateY(-6px) rotate(5deg);}
+  }
+
+  .start-pad{
+    display:flex; align-items:center; gap:10px; padding:10px 6px; color:#fff;
+    font-weight:700; font-size:.9rem; flex-wrap:wrap;
+  }
+
+  /* ===== مودال ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(13,27,76,.88);
+    z-index:20; display:flex; align-items:center; justify-content:center;
+    padding:16px; overflow-y:auto; backdrop-filter:blur(4px);
+  }
+  .dialog{
+    background:linear-gradient(160deg,#fffafd,#fff3e0);
+    border:3px solid var(--gold); border-radius:22px;
+    width:min(100%,540px); max-height:92vh; overflow-y:auto;
+    padding:22px; color:var(--ink);
+    box-shadow:0 20px 60px rgba(0,0,0,.7), inset 0 0 30px rgba(255,215,0,.15);
+  }
+  .dialog h2{font-size:1.3rem; margin-bottom:10px;}
+  .q-context{font-weight:700; margin-top:8px; color:#7445b4;}
+  .q-expression{
+    text-align:center; font-size:clamp(20px,4.5vw,32px); font-weight:900;
+    background:linear-gradient(135deg,#ffe0e0,#fff3cd);
+    border-radius:18px; margin:14px 0; padding:18px 12px;
+    color:var(--yald-red-dark);
+    border:2px dashed var(--gold);
+    line-height:1.8; word-break:break-word; overflow-wrap:anywhere;
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    min-height:80px;
+  }
+  .options{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .option{
+    min-height:76px; border:2px solid #ffd700; border-radius:14px;
+    background:#fffdf5; color:#5d1f2b; font-size:22px; font-weight:900;
+    transition:all .15s;
+    display:flex; align-items:center; justify-content:center;
+    padding:6px;
+  }
+  .option:hover:not(:disabled){background:#fff3cd; border-color:var(--yald-red);}
+  .option.correct{background:#c8e6c9; border-color:#2e7d32; color:#1b5e20;}
+  .option.wrong{background:#ffcdd2; border-color:#c62828; color:#8e0000;}
+  .feedback{margin-top:12px; padding:10px 12px; border-radius:12px; font-weight:700; line-height:1.9;}
+  .feedback.ok{background:#e8f5e9; color:#1b5e20; border:2px solid #66bb6a;}
+  .feedback.no{background:#ffebee; color:#b71c1c; border:2px solid #ef5350;}
+
+  /* ===== چرخونه فال حافظ ===== */
+  .hafez-wrap{
+    background:linear-gradient(160deg,#0d1b4c,#8e0000 60%,#2e7d32);
+    border-radius:24px; padding:18px; text-align:center; color:#fff;
+    border:3px solid var(--gold);
+  }
+  .hafez-title{font-family:'Noto Nastaliq Urdu',cursive; color:var(--gold); font-size:1.4rem; margin-bottom:6px;}
+  .wheel-container{position:relative; width:min(340px,88vw); aspect-ratio:1; margin:12px auto;}
+  .wheel{
+    position:relative; width:100%; height:100%; border-radius:50%;
+    background:conic-gradient(from 0deg,
+      #c62828 0deg 36deg, #2e7d32 36deg 72deg,
+      #c62828 72deg 108deg, #2e7d32 108deg 144deg,
+      #c62828 144deg 180deg, #2e7d32 180deg 216deg,
+      #c62828 216deg 252deg, #2e7d32 252deg 288deg,
+      #c62828 288deg 324deg, #2e7d32 324deg 360deg);
+    border:5px solid var(--gold);
+    box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 0 30px rgba(0,0,0,.4);
+    transition:transform 3.6s cubic-bezier(.17,.67,.35,1);
+  }
+  .wheel::before{content:""; position:absolute; inset:8px; border-radius:50%; border:2px dashed rgba(255,215,0,.5);}
+  .wheel-num{
+    position:absolute; width:36px; height:36px; border-radius:50%;
+    background:radial-gradient(circle,#fff8e1,#ffd700); border:2px solid var(--yald-red-dark);
+    display:grid; place-items:center; font-weight:900; color:var(--yald-red-dark);
+    font-family:'Noto Nastaliq Urdu',cursive; font-size:1.05rem;
+    top:50%; left:50%; transform-origin:0 0;
+    box-shadow:0 2px 6px rgba(0,0,0,.5);
+    z-index:3;
+  }
+  .wheel-center{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:80px; height:80px; border-radius:50%;
+    background:radial-gradient(circle,#fff8e1,#ffd700);
+    border:3px solid var(--yald-red); display:grid; place-items:center;
+    font-family:'Noto Nastaliq Urdu',cursive; color:var(--yald-red-dark);
+    font-weight:900; font-size:.9rem; text-align:center; line-height:1.3;
+    padding:8px; z-index:4; box-shadow:0 4px 12px rgba(0,0,0,.5);
+  }
+  .wheel-pointer{
+    position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+    width:0; height:0;
+    border-left:14px solid transparent; border-right:14px solid transparent;
+    border-top:26px solid var(--gold);
+    z-index:5; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));
+  }
+  .spin-btn{
+    background:linear-gradient(135deg,#ffd700,#ffb300); color:#8e0000;
+    border:none; border-radius:14px; padding:12px 28px; font-size:1.05rem;
+    font-weight:900; font-family:'Noto Nastaliq Urdu',cursive;
+    box-shadow:0 6px 0 #8a6600; cursor:pointer;
+  }
+  .spin-btn:active{transform:translateY(4px); box-shadow:0 2px 0 #8a6600;}
+  .spin-btn:disabled{opacity:.5; cursor:not-allowed;}
+
+  .hafez-result{
+    background:rgba(255,248,225,.95); color:#3e2723; border-radius:14px;
+    padding:12px; margin:14px auto 0; max-width:520px; border:3px solid var(--gold);
+    text-align:right;
+  }
+  .hafez-result h3{font-family:'Noto Nastaliq Urdu',cursive; color:var(--yald-red-dark); font-size:1.05rem; margin-bottom:6px; text-align:center;}
+  .hafez-result .verse{
+    font-family:'Noto Nastaliq Urdu',cursive; font-size:1rem; line-height:2.2;
+    text-align:center; color:#4e342e;
+  }
+  .hafez-result .meaning{font-size:.85rem; color:#5d4037; text-align:center; margin-top:8px; line-height:1.8;}
+
+  /* ===== کارنامه ===== */
+  .report-wrap{position:relative; border-radius:20px; overflow:hidden; border:4px solid var(--gold);}
+  .report-bg{
+    position:absolute; inset:0; z-index:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(230,57,70,.4), transparent 30%),
+      radial-gradient(circle at 85% 80%, rgba(46,125,50,.4), transparent 30%),
+      linear-gradient(160deg,#0d1b4c 0%,#8e0000 40%,#2e7d32 100%);
+  }
+  .report-content{position:relative; z-index:2; padding:20px 14px 24px; text-align:center; color:#fff;}
+  .report-title{font-family:'Noto Nastaliq Urdu',cursive; font-size:1.4rem; color:var(--gold); margin:4px 0;}
+  .report-teacher{
+    display:inline-block; padding:4px 18px; border-radius:22px; font-weight:900;
+    background:linear-gradient(90deg,#ffd700,#ff8a80,#e63946,#66bb6a,#ffd700);
+    background-size:300% 300%; animation:grad 5s ease infinite; color:#8e0000;
+    font-family:'Noto Nastaliq Urdu',cursive; font-size:.9rem; margin:8px 0;
+  }
+  .report-score-box{background:rgba(13,27,76,.72); border:3px solid var(--gold); border-radius:16px; padding:10px; margin:10px auto; max-width:440px;}
+  .report-total{font-family:'Noto Nastaliq Urdu',cursive; font-size:1.5rem; color:var(--gold);}
+  .report-breakdown{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:10px 0;}
+  .rb-card{flex:1 1 90px; background:rgba(255,255,255,.14); border:2px solid rgba(255,215,0,.6); border-radius:12px; padding:8px; font-size:.75rem;}
+  .rb-card .rbi{font-size:1.6rem; display:block;}
+  .rb-card .rb-score{font-weight:900; font-size:.95rem; color:var(--gold); margin-top:3px;}
+
+  .yald-stamp{
+    width:150px; height:150px; border-radius:50%;
+    border:4px double var(--yald-red);
+    display:grid; place-items:center;
+    color:var(--yald-red-dark); font-size:.75rem; font-weight:800; text-align:center;
+    transform:rotate(-10deg);
+    background:radial-gradient(circle at 30% 30%, #fff8e1, #ffcdd2 80%);
+    box-shadow:0 0 22px rgba(230,57,70,.6), inset 0 0 14px rgba(46,125,50,.35);
+    margin:14px auto; position:relative; overflow:hidden; line-height:1.5;
+  }
+  .yald-stamp svg{position:absolute; width:44px; height:44px;}
+  .yald-stamp .m-top{top:-6px; left:50%; transform:translateX(-50%) rotate(180deg);}
+  .yald-stamp .m-bot{bottom:-6px; left:50%; transform:translateX(-50%);}
+  .yald-stamp .stamp-text{padding:22px 10px; position:relative; z-index:2;}
+  .yald-stamp .stamp-date{font-size:.62rem; color:#2e7d32; margin-top:4px;}
+
+  @page{size:A4 portrait; margin:10mm;}
+  @media print{
+    body{background:#fff !important; padding:0; margin:0;}
+    .topbar, .bg, .report-actions{display:none !important;}
+    .report-wrap{border:none !important; border-radius:0 !important;}
+    .report-bg{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+
+  @media(max-width:800px){
+    .layout{grid-template-columns:1fr;}
+    .hero{grid-template-columns:1fr;}
+    .hero-art{min-height:200px;}
+  }
+  @media(max-width:560px){
+    .shell{padding:8px;}
+    .tables{grid-template-columns:repeat(5,1fr);}
+    .board-wrap{padding:5px;}
+    .token{width:8.4%; height:8.4%;}
+    .cell-num{font-size:8px; top:1px; right:1px;}
+    .q-expression{font-size:18px; padding:14px 8px; min-height:70px;}
+    .option{font-size:18px; min-height:64px;}
+    .frac{margin:0 4px;}
+    .frac .num{padding:0 4px 2px 4px;}
+    .frac .den{padding:2px 4px 0 4px;}
+    .dice{width:88px; height:88px;}
+    .wheel-num{width:26px; height:26px; font-size:.8rem;}
+    .wheel-center{width:65px; height:65px; font-size:.75rem;}
+    .champ-deco{width:8.5%; height:8.5%;}
+    .fruit-banner svg{width:48px; height:48px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{animation-duration:.01ms !important; transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="moon"></div>
+  <span class="star">✦</span><span class="star">✧</span><span class="star">✦</span>
+  <span class="star">✧</span><span class="star">✦</span><span class="star">✧</span>
+</div>
+
+<div class="shell">
+  <header class="topbar">
+    <span class="brand">🍉 بازی‌های یلدایی ✨</span>
+    <span class="teacher">آموزگار: سارا مرادنژاد</span>
+  </header>
+
+  <!-- ===== صفحه شروع ===== -->
+  <section id="start-view">
+    <div class="surface hero">
+      <div class="hero-copy">
+        <span class="eyebrow">یادگیری با بازی</span>
+        <h1>مار و پلهٔ یلدایی</h1>
+        <p style="font-weight:700;">ضرب، تقسیم، درصد، کسر و نسبت را با یلدا یاد بگیر! 🍉🍎</p>
+        <p>تاس بریز، به سؤال‌ها جواب بده و از نردبان‌ها بالا برو. آماده‌ای به خانهٔ ۱۰۰ برسی؟</p>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 400 340">
+          <circle cx="320" cy="60" r="45" fill="#fff8e1"/>
+          <circle cx="305" cy="50" r="10" fill="#ffd700" opacity=".6"/>
+          <circle cx="330" cy="70" r="8" fill="#ffd700" opacity=".5"/>
+          <g fill="#fff">
+            <circle cx="50" cy="40" r="2"/><circle cx="120" cy="30" r="1.5"/>
+            <circle cx="200" cy="50" r="2"/><circle cx="80" cy="80" r="1.5"/>
+            <circle cx="370" cy="30" r="1.5"/><circle cx="150" cy="90" r="2"/>
+          </g>
+          <g stroke="#c68a3e" stroke-width="8" stroke-linecap="round">
+            <line x1="70" y1="300" x2="90" y2="160"/>
+            <line x1="110" y1="300" x2="130" y2="160"/>
+            <line x1="75" y1="280" x2="115" y2="280"/>
+            <line x1="78" y1="255" x2="118" y2="255"/>
+            <line x1="81" y1="230" x2="121" y2="230"/>
+            <line x1="84" y1="205" x2="124" y2="205"/>
+          </g>
+          <g transform="translate(200,220)">
+            <path d="M0 0 Q-80 0 -80 50 Q-80 100 0 100 Q80 100 80 50 Q80 0 0 0 Z" fill="#2e7d32"/>
+            <path d="M0 8 Q-70 8 -70 50 Q-70 90 0 90 Q70 90 70 50 Q70 8 0 8 Z" fill="#e63946"/>
+            <path d="M0 18 Q-60 18 -60 50 Q-60 82 0 82 Q60 82 60 50 Q60 18 0 18 Z" fill="#ff8a80"/>
+            <ellipse cx="-30" cy="45" rx="5" ry="8" fill="#2c1810" transform="rotate(-15 -30 45)"/>
+            <ellipse cx="30" cy="45" rx="5" ry="8" fill="#2c1810" transform="rotate(15 30 45)"/>
+            <ellipse cx="0" cy="60" rx="5" ry="8" fill="#2c1810"/>
+          </g>
+          <g transform="translate(320,260)">
+            <path d="M0 -30 Q5 -45 20 -45 Q12 -30 0 -30 Z" fill="#8e0000"/>
+            <circle cx="0" cy="10" r="45" fill="#8e0000"/>
+            <circle cx="0" cy="10" r="40" fill="#c62828"/>
+            <circle cx="0" cy="10" r="34" fill="#e53935"/>
+            <circle cx="-15" cy="0" r="5" fill="#8e0000"/>
+            <circle cx="15" cy="0" r="5" fill="#8e0000"/>
+            <circle cx="0" cy="20" r="5" fill="#8e0000"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="surface panel" style="margin-top:16px;">
+      <h2 style="font-size:1.15rem; margin-bottom:12px;">بازی‌ات را آماده کن 🎲</h2>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button type="button" id="solo-btn" class="pill selected">یک بازیکن</button>
+        <button type="button" id="duo-btn" class="pill">دو بازیکن</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div>
+          <label style="display:block; font-weight:800; margin-bottom:6px;">نام بازیکن اول</label>
+          <input id="p1-name" type="text" maxlength="20" placeholder="نامت را بنویس">
+          <label style="display:block; font-weight:800; margin:8px 0 4px; font-size:.85rem;">جنسیت:</label>
+          <div class="gender-row">
+            <button type="button" class="gender-btn selected" data-player="1" data-gender="boy">👦 پسر</button>
+            <button type="button" class="gender-btn" data-player="1" data-gender="girl">👧 دختر</button>
+          </div>
+        </div>
+        <div id="p2-wrap" hidden>
+          <label style="display:block; font-weight:800; margin-bottom:6px;">نام بازیکن دوم</label>
+          <input id="p2-name" type="text" maxlength="20" placeholder="نام بازیکن دوم">
+          <label style="display:block; font-weight:800; margin:8px 0 4px; font-size:.85rem;">جنسیت:</label>
+          <div class="gender-row">
+            <button type="button" class="gender-btn selected" data-player="2" data-gender="boy">👦 پسر</button>
+            <button type="button" class="gender-btn" data-player="2" data-gender="girl">👧 دختر</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:1rem; margin:0;">کدام جدول‌های ضرب را تمرین کنیم؟</h3>
+          <button type="button" id="all-tables" class="pill" style="padding:5px 12px; font-size:.8rem;">همه</button>
+        </div>
+        <div id="table-btns" class="tables"></div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <h3 style="font-size:1rem; margin-bottom:8px;">موضوع سؤال‌ها:</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;" id="topic-btns">
+          <button type="button" class="pill topic-btn selected" data-topic="mul">ضرب</button>
+          <button type="button" class="pill topic-btn selected" data-topic="div">تقسیم</button>
+          <button type="button" class="pill topic-btn selected" data-topic="percent">درصد</button>
+          <button type="button" class="pill topic-btn selected" data-topic="fraction">کسر مساوی</button>
+          <button type="button" class="pill topic-btn selected" data-topic="ratio">نسبت مساوی</button>
+        </div>
+      </div>
+
+      <p id="setup-err" style="color:#c62828; font-weight:700; margin:12px 0 0; min-height:20px;"></p>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" id="start-btn" class="btn btn-primary">شروع بازی ←</button>
+        <button type="button" id="help-btn" class="btn btn-light">راهنما</button>
+        <button type="button" id="sound-btn" class="btn btn-light">🔊 صدا روشن</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== صفحه بازی ===== -->
+  <section id="game-view" hidden>
+    <div class="layout">
+      <div>
+        <div class="board-wrap">
+          <div id="board" class="board"></div>
+        </div>
+        <div class="start-pad">
+          <span style="color:var(--gold); font-family:'Noto Nastaliq Urdu',cursive;">جای شروع:</span>
+          <span id="waiting-tokens"></span>
+        </div>
+      </div>
+      <aside class="surface panel" style="padding:14px;">
+        <!-- میوه تزئینی -->
+        <div class="fruit-banner">
+          <svg viewBox="0 0 100 100">
+            <path d="M8 62 Q50 14 92 62 Z" fill="#1b5e20"/>
+            <path d="M14 62 Q50 22 86 62 Z" fill="#2e7d32"/>
+            <path d="M20 62 Q50 30 80 62 Z" fill="#66bb6a"/>
+            <path d="M26 62 Q50 38 74 62 Z" fill="#e63946"/>
+            <path d="M32 62 Q50 46 68 62 Z" fill="#ff8a80"/>
+            <ellipse cx="40" cy="54" rx="2.5" ry="4" fill="#2c1810"/>
+            <ellipse cx="60" cy="54" rx="2.5" ry="4" fill="#2c1810"/>
+            <ellipse cx="50" cy="59" rx="2.5" ry="4" fill="#2c1810"/>
+          </svg>
+          <svg viewBox="0 0 100 100">
+            <path d="M50 6 Q54 -4 68 0 Q60 12 50 10 Z" fill="#8e0000"/>
+            <circle cx="50" cy="58" r="38" fill="#8e0000"/>
+            <circle cx="50" cy="58" r="33" fill="#c62828"/>
+            <circle cx="50" cy="58" r="28" fill="#e53935"/>
+            <circle cx="40" cy="48" r="4" fill="#8e0000"/>
+            <circle cx="60" cy="48" r="4" fill="#8e0000"/>
+            <circle cx="50" cy="60" r="4" fill="#8e0000"/>
+            <circle cx="42" cy="70" r="3" fill="#8e0000"/>
+            <circle cx="58" cy="70" r="3" fill="#8e0000"/>
+          </svg>
+        </div>
+
+        <div style="text-align:center;">
+          <h2 style="font-size:1.1rem;">نوبت بازی 🎲</h2>
+          <p id="turn-name" style="font-weight:900; margin:6px 0; font-size:1.05rem; color:var(--yald-red-dark);"></p>
+          <div id="dice" class="dice"></div>
+          <button id="roll-btn" class="btn btn-yellow" style="width:100%;">🎲 تاس بریز</button>
+          <p id="game-msg" style="min-height:24px; color:#7445b4; font-weight:800; margin-top:12px;"></p>
+        </div>
+        <div id="player-stats" style="margin-top:12px;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;">
+          <button type="button" id="restart-btn" class="btn btn-light" style="flex:1; min-width:70px; font-size:.8rem; padding:8px 10px;">شروع دوباره</button>
+          <button type="button" id="home-btn" class="btn btn-light" style="flex:1; min-width:70px; font-size:.8rem; padding:8px 10px;">خانه</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== صفحه فال حافظ ===== -->
+  <section id="hafez-view" hidden>
+    <div id="winner-banner" hidden style="text-align:center; margin-bottom:14px;">
+      <div style="font-size:4rem;">🏆🎉</div>
+      <h2 style="font-size:1.5rem; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.7);">آفرین!</h2>
+      <p id="winner-text" style="font-weight:900; font-size:1.15rem; color:var(--gold); margin:8px 0;"></p>
+      <p style="color:#fff; font-weight:700; font-size:.95rem;">حالا گردونه را بچرخان تا فال حافظت را بگیری! 🍉</p>
+    </div>
+
+    <div class="hafez-wrap">
+      <div class="hafez-title">🍉 فال حافظ یلدا 🌙</div>
+      <p id="hafez-subtitle" style="font-size:.9rem; color:#ffe0b2;">یک شماره از ۱ تا ۱۰ انتخاب کن!</p>
+
+      <div class="wheel-container">
+        <div class="wheel-pointer"></div>
+        <div class="wheel" id="wheel"></div>
+      </div>
+
+      <button type="button" class="spin-btn" id="spin-btn">🎡 چرخاندن گردونه</button>
+
+      <div id="hafez-result" class="hafez-result" hidden></div>
+
+      <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" id="report-btn" class="btn btn-yellow" hidden>👑 دیدن کارنامه</button>
+        <button type="button" id="back-hafez-btn" class="btn btn-light">⬅️ بازگشت</button>
+        <button type="button" id="restart-after-win" class="btn btn-primary" hidden>🔄 بازی دوباره</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== صفحه کارنامه ===== -->
+  <section id="report-view" hidden>
+    <div id="report-capture" class="report-wrap">
+      <div class="report-bg"></div>
+      <div class="report-content">
+        <div style="font-size:2rem;">👑</div>
+        <div class="report-title">کارنامهٔ یلدا</div>
+        <div style="font-family:'Noto Nastaliq Urdu',cursive; font-size:.95rem; color:#fff3c4;">به نام خداوند جان و خرد</div>
+        <div class="report-teacher">✨ آموزگار: سارا مرادنژاد ✨</div>
+        <div style="font-weight:800; font-size:.95rem; margin:4px 0;" id="rep-name"></div>
+        <div class="report-score-box">
+          <div class="report-total" id="rep-total">۰</div>
+          <div style="font-size:.85rem; color:#fff3c4;" id="rep-percent"></div>
+        </div>
+        <div class="report-breakdown" id="rep-breakdown"></div>
+        <div id="rep-hafez" style="background:rgba(255,248,225,.95); color:#3e2723; border-radius:14px; padding:12px; max-width:500px; margin:12px auto; border:2px solid var(--gold);" hidden></div>
+        <div class="yald-stamp">
+          <svg class="m-top" viewBox="0 0 100 100"><path d="M10 55 Q50 15 90 55 Z" fill="#2e7d32"/><path d="M18 55 Q50 23 82 55 Z" fill="#e63946"/><path d="M24 55 Q50 31 76 55 Z" fill="#ff8a80"/></svg>
+          <div class="stamp-text">🌙 یلدا مبارک 🌙<br><span style="font-size:.7rem;">مهر مدرسه</span><div class="stamp-date" id="rep-date"></div></div>
+          <svg class="m-bot" viewBox="0 0 100 100"><path d="M10 55 Q50 15 90 55 Z" fill="#2e7d32"/><path d="M18 55 Q50 23 82 55 Z" fill="#e63946"/><path d="M24 55 Q50 31 76 55 Z" fill="#ff8a80"/></svg>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;" class="report-actions">
+      <button type="button" id="print-btn" class="btn btn-green">🖨 چاپ (A4)</button>
+      <button type="button" id="back-to-win" class="btn btn-primary">🔄 بازی دوباره</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===== راهنما ===== -->
+<div id="help-overlay" class="overlay" hidden>
+  <div class="dialog">
+    <h2>چطور بازی کنیم؟ 🍉</h2>
+    <p style="line-height:2.2; margin-top:14px;"><b>۱.</b> تاس بریز و به سؤال ضرب، تقسیم، درصد، کسر مساوی یا نسبت مساوی پاسخ بده.</p>
+    <p style="line-height:2.2;"><b>۲.</b> با پاسخ درست به تعداد تاس جلو می‌روی. نردبان تو را بالا می‌برد و مار پایین می‌آورد.</p>
+    <p style="line-height:2.2;"><b>۳.</b> هرکس زودتر به خانهٔ ۱۰۰ برسد، برنده است و گردونهٔ فال حافظ یلدا را می‌چرخاند!</p>
+    <p style="line-height:2.2;"><b>۴.</b> روی خانه‌های هندوانه و انار پیام «ادامه بده قهرمان!» می‌بینی.</p>
+    <button type="button" id="close-help" class="btn btn-primary" style="width:100%; margin-top:14px;">فهمیدم!</button>
+  </div>
+</div>
+
+<!-- ===== سؤال ===== -->
+<div id="question-overlay" class="overlay" hidden>
+  <div class="dialog">
+    <h2>جواب این سؤال چیست؟ 🎯</h2>
+    <p id="q-context" class="q-context"></p>
+    <div id="q-expression" class="q-expression"></div>
+    <div id="q-options" class="options"></div>
+    <div id="q-feedback" class="feedback" hidden></div>
+    <button type="button" id="q-continue" class="btn btn-primary" style="width:100%; margin-top:14px;" hidden>ادامه بده ←</button>
+  </div>
+</div>
+
+<!-- ===== تأیید ===== -->
+<div id="confirm-overlay" class="overlay" hidden>
+  <div class="dialog">
+    <h2>یک لحظه صبر کن!</h2>
+    <p id="confirm-msg" style="font-weight:700; margin:14px 0;"></p>
+    <div style="display:flex; gap:10px;">
+      <button type="button" id="confirm-yes" class="btn btn-primary" style="flex:1;">بله</button>
+      <button type="button" id="confirm-no" class="btn btn-light" style="flex:1;">خیر</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   توابع کمکی
+   ========================================================= */
+const fa = n => {
+  const s = String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+  return s.replace('.', '٫');
+};
+const $ = id => document.getElementById(id);
+const pause = ms => new Promise(r => setTimeout(r, ms));
+
+/* --- کسر با خط کسری زیبا --- */
+function frac(n, d){
+  return `<span class="frac"><span class="num">${fa(n)}</span><span class="den">${fa(d)}</span></span>`;
+}
+function isFracEqual(a, b){
+  return a && b && a.n === b.n && a.d === b.d;
+}
+
+/* =========================================================
+   پیکربندی
+   ========================================================= */
+const LADDERS = {4:14, 9:31, 20:38, 28:84, 40:59, 51:67, 63:81, 71:91};
+const SNAKES = {17:7, 54:34, 62:19, 64:60, 87:24, 93:73, 95:75, 99:78};
+const CHAMP_CELLS = {5:'melon', 25:'pomegranate', 45:'melon', 65:'pomegranate', 85:'melon'};
+
+/* --- همهٔ گزینه‌ها به‌صورت پیش‌فرض انتخاب شده --- */
+const selectedTables = new Set([1,2,3,4,5,6,7,8,9,10]);
+const selectedTopics = new Set(['mul','div','percent','fraction','ratio']);
+
+let playerCount = 1;
+let p1Gender = 'boy';
+let p2Gender = 'boy';
+let players = [];
+let turn = 0;
+let roll = 1;
+let phase = 'start';
+let question = null;
+let lastKey = '';
+let turnNumber = 0;
+let missed = new Map();
+let soundOn = true;
+let audioCtx = null;
+let confirmAction = null;
+let practiceKeys = [];
+let practiceIndex = 0;
+let chosenFal = null;
+let hafezMode = 'mid';
+
+const VIEWS = ['start-view','game-view','hafez-view','report-view'];
+function showView(id){ VIEWS.forEach(v => $(v).hidden = v !== id); }
+
+/* =========================================================
+   صدا
+   ========================================================= */
+function sound(kind){
+  if(!soundOn) return;
+  try{
+    audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const notes = kind === 'win' ? [523,659,784,1047] : kind === 'correct' ? [523,784] : [392];
+    notes.forEach((freq, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(.0001, now + i*.12);
+      g.gain.exponentialRampToValueAtTime(.075, now + i*.12 + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, now + i*.12 + .21);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(now + i*.12); o.stop(now + i*.12 + .22);
+    });
+  }catch(_){}
+}
+$('sound-btn').addEventListener('click', () => {
+  soundOn = !soundOn;
+  $('sound-btn').textContent = soundOn ? '🔊 صدا روشن' : '🔇 صدا خاموش';
+  if(soundOn) sound('correct');
+});
+
+/* =========================================================
+   حالت و جدول‌ها
+   ========================================================= */
+function setMode(count){
+  playerCount = count;
+  $('p2-wrap').hidden = count === 1;
+  $('solo-btn').classList.toggle('selected', count === 1);
+  $('duo-btn').classList.toggle('selected', count === 2);
+}
+$('solo-btn').onclick = () => setMode(1);
+$('duo-btn').onclick = () => setMode(2);
+
+/* --- انتخاب جنسیت --- */
+document.querySelectorAll('.gender-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const player = btn.dataset.player;
+    const gender = btn.dataset.gender;
+    if(player === '1') p1Gender = gender;
+    else p2Gender = gender;
+    document.querySelectorAll(`.gender-btn[data-player="${player}"]`).forEach(b => {
+      b.classList.toggle('selected', b.dataset.gender === gender);
+    });
+  });
+});
+
+const tableBtns = [];
+for(let n = 1; n <= 10; n++){
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tchip'; b.textContent = fa(n);
+  b.addEventListener('click', () => {
+    if(selectedTables.has(n)) selectedTables.delete(n); else selectedTables.add(n);
+    paintTables();
+  });
+  $('table-btns').appendChild(b); tableBtns.push(b);
+}
+function paintTables(){
+  tableBtns.forEach((b, i) => b.classList.toggle('selected', selectedTables.has(i+1)));
+}
+paintTables();
+$('all-tables').onclick = () => { for(let n = 1; n <= 10; n++) selectedTables.add(n); paintTables(); };
+
+document.querySelectorAll('.topic-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.topic;
+    if(selectedTopics.has(t)) selectedTopics.delete(t); else selectedTopics.add(t);
+    btn.classList.toggle('selected', selectedTopics.has(t));
+  });
+});
+
+/* =========================================================
+   مختصات خانه‌ها
+   ========================================================= */
+function position(num){
+  const row = Math.floor((num - 1) / 10);
+  const off = (num - 1) % 10;
+  const col = row % 2 === 0 ? off : 9 - off;
+  return { x: col * 100 + 50, y: (9 - row) * 100 + 50 };
+}
+
+/* =========================================================
+   SVG مهره‌ها — ۴ نسخه (پسر/دختر × قرمز/سبز)
+   ========================================================= */
+const BOY_RED = `<svg viewBox="0 0 60 80">
+  <ellipse cx="30" cy="77" rx="18" ry="2.5" fill="#000" opacity=".25"/>
+  <rect x="22" y="52" width="7" height="22" rx="3" fill="#2e7d32"/>
+  <rect x="31" y="52" width="7" height="22" rx="3" fill="#2e7d32"/>
+  <ellipse cx="25" cy="75" rx="6" ry="2.5" fill="#5d4037"/>
+  <ellipse cx="35" cy="75" rx="6" ry="2.5" fill="#5d4037"/>
+  <path d="M14 30 Q30 24 46 30 L48 56 Q30 60 12 56 Z" fill="#c62828"/>
+  <path d="M14 30 Q30 24 46 30 L46 38 Q30 34 14 38 Z" fill="#e53935"/>
+  <rect x="26" y="28" width="8" height="6" fill="#66bb6a"/>
+  <circle cx="30" cy="42" r="2" fill="#ffd700"/>
+  <circle cx="30" cy="50" r="2" fill="#ffd700"/>
+  <circle cx="30" cy="18" r="14" fill="#ffe0bd"/>
+  <circle cx="18" cy="20" r="3" fill="#ffe0bd"/>
+  <circle cx="42" cy="20" r="3" fill="#ffe0bd"/>
+  <path d="M16 14 Q18 0 30 2 Q42 0 44 14 Q46 10 44 6 Q40 -4 30 -2 Q20 -4 16 6 Q14 10 16 14 Z" fill="#5d4037"/>
+  <ellipse cx="25" cy="19" rx="2.5" ry="3" fill="#2c1810"/>
+  <ellipse cx="35" cy="19" rx="2.5" ry="3" fill="#2c1810"/>
+  <circle cx="24" cy="18" r="1" fill="#fff"/>
+  <circle cx="34" cy="18" r="1" fill="#fff"/>
+  <circle cx="20" cy="24" r="2" fill="#ff8a80" opacity=".6"/>
+  <circle cx="40" cy="24" r="2" fill="#ff8a80" opacity=".6"/>
+  <path d="M25 26 Q30 30 35 26" stroke="#b71c1c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+const BOY_GREEN = `<svg viewBox="0 0 60 80">
+  <ellipse cx="30" cy="77" rx="18" ry="2.5" fill="#000" opacity=".25"/>
+  <rect x="22" y="52" width="7" height="22" rx="3" fill="#c62828"/>
+  <rect x="31" y="52" width="7" height="22" rx="3" fill="#c62828"/>
+  <ellipse cx="25" cy="75" rx="6" ry="2.5" fill="#5d4037"/>
+  <ellipse cx="35" cy="75" rx="6" ry="2.5" fill="#5d4037"/>
+  <path d="M14 30 Q30 24 46 30 L48 56 Q30 60 12 56 Z" fill="#2e7d32"/>
+  <path d="M14 30 Q30 24 46 30 L46 38 Q30 34 14 38 Z" fill="#66bb6a"/>
+  <rect x="26" y="28" width="8" height="6" fill="#e53935"/>
+  <circle cx="30" cy="42" r="2" fill="#ffd700"/>
+  <circle cx="30" cy="50" r="2" fill="#ffd700"/>
+  <circle cx="30" cy="18" r="14" fill="#ffe0bd"/>
+  <circle cx="18" cy="20" r="3" fill="#ffe0bd"/>
+  <circle cx="42" cy="20" r="3" fill="#ffe0bd"/>
+  <path d="M16 14 Q18 0 30 2 Q42 0 44 14 Q46 10 44 6 Q40 -4 30 -2 Q20 -4 16 6 Q14 10 16 14 Z" fill="#3e2723"/>
+  <ellipse cx="25" cy="19" rx="2.5" ry="3" fill="#2c1810"/>
+  <ellipse cx="35" cy="19" rx="2.5" ry="3" fill="#2c1810"/>
+  <circle cx="24" cy="18" r="1" fill="#fff"/>
+  <circle cx="34" cy="18" r="1" fill="#fff"/>
+  <circle cx="20" cy="24" r="2" fill="#ff8a80" opacity=".6"/>
+  <circle cx="40" cy="24" r="2" fill="#ff8a80" opacity=".6"/>
+  <path d="M25 26 Q30 30 35 26" stroke="#b71c1c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+const GIRL_RED = `<svg viewBox="0 0 60 80">
+  <ellipse cx="30" cy="77" rx="18" ry="2.5" fill="#000" opacity=".25"/>
+  <rect x="23" y="58" width="5" height="14" rx="2" fill="#ffe0bd"/>
+  <rect x="32" y="58" width="5" height="14" rx="2" fill="#ffe0bd"/>
+  <ellipse cx="25" cy="73" rx="5" ry="2.5" fill="#5d4037"/>
+  <ellipse cx="35" cy="73" rx="5" ry="2.5" fill="#5d4037"/>
+  <path d="M16 34 Q30 28 44 34 L50 64 Q30 68 10 64 Z" fill="#c62828"/>
+  <path d="M16 34 Q30 28 44 34 L44 42 Q30 38 16 42 Z" fill="#e53935"/>
+  <rect x="18" y="46" width="24" height="3" rx="1.5" fill="#66bb6a"/>
+  <path d="M26 32 L30 38 L34 32 Z" fill="#66bb6a"/>
+  <circle cx="30" cy="18" r="14" fill="#ffe0bd"/>
+  <circle cx="18" cy="20" r="3" fill="#ffe0bd"/>
+  <circle cx="42" cy="20" r="3" fill="#ffe0bd"/>
+  <path d="M15 15 Q13 -3 30 -3 Q47 -3 45 15 Q46 8 42 4 Q36 0 30 0 Q24 0 18 4 Q14 8 15 15 Z" fill="#3e2723"/>
+  <path d="M15 15 Q12 25 15 35 Q16 28 18 22 Z" fill="#3e2723"/>
+  <path d="M45 15 Q48 25 45 35 Q44 28 42 22 Z" fill="#3e2723"/>
+  <ellipse cx="25" cy="19" rx="2.5" ry="3" fill="#2c1810"/>
+  <ellipse cx="35" cy="19" rx="2.5" ry="3" fill="#2c1810"/>
+  <circle cx="24" cy="18" r="1" fill="#fff"/>
+  <circle cx="34" cy="18" r="1" fill="#fff"/>
+  <circle cx="20" cy="24" r="2" fill="#ff8a80" opacity=".6"/>
+  <circle cx="40" cy="24" r="2" fill="#ff8a80" opacity=".6"/>
+  <path d="M25 26 Q30 30 35 26" stroke="#b71c1c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+const GIRL_GREEN = `<svg viewBox="0 0 60 80">
+  <ellipse cx="30" cy="77" rx="18" ry="2.5" fill="#000" opacity=".25"/>
+  <rect x="23" y="58" width="5" height="14" rx="2" fill="#ffe0bd"/>
+  <rect x="32" y="58" width="5" height="14" rx="2" fill="#ffe0bd"/>
+  <ellipse cx="25" cy="73" rx="5" ry="2.5" fill="#5d4037"/>
+  <ellipse cx="35" cy="73" rx="5" ry="2.5" fill="#5d4037"/>
+  <path d="M16 34 Q30 28 44 34 L50 64 Q30 68 10 64 Z" fill="#2e7d32"/>
+  <path d="M16 34 Q30 28 44 34 L44 42 Q30 38 16 42 Z" fill="#66bb6a"/>
+  <rect x="18" y="46" width="24" height="3" rx="1.5" fill="#e53935"/>
+  <path d="M26 32 L30 38 L34 32 Z" fill="#e53935"/>
+  <circle cx="30" cy="18" r="14" fill="#ffe0bd"/>
+  <circle cx="18" cy="20" r="3" fill="#ffe0bd"/>
+  <circle cx="42" cy="20" r="3" fill="#ffe0bd"/>
+  <path d="M15 15 Q13 -3 30 -3 Q47 -3 45 15 Q46 8 42 4 Q36 0 30 0 Q24 0 18 4 Q14 8 15 15 Z" fill="#5d4037"/>
+  <path d="M15 15 Q12 25 15 35 Q16 28 18 22 Z" fill="#5d4037"/>
+  <path d="M45 15 Q48 25 45 35 Q44 28 42 22 Z" fill="#5d4037"/>
+  <ellipse cx="25" cy="19" rx="2.5" ry="3" fill="#2c1810"/>
+  <ellipse cx="35" cy="19" rx="2.5" ry="3" fill="#2c1810"/>
+  <circle cx="24" cy="18" r="1" fill="#fff"/>
+  <circle cx="34" cy="18" r="1" fill="#fff"/>
+  <circle cx="20" cy="24" r="2" fill="#ff8a80" opacity=".6"/>
+  <circle cx="40" cy="24" r="2" fill="#ff8a80" opacity=".6"/>
+  <path d="M25 26 Q30 30 35 26" stroke="#b71c1c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+/* ===== میوه‌های SVG ===== */
+const SVG_MELON = `<svg viewBox="0 0 100 100">
+  <path d="M8 62 Q50 14 92 62 Z" fill="#1b5e20"/>
+  <path d="M14 62 Q50 22 86 62 Z" fill="#2e7d32"/>
+  <path d="M20 62 Q50 30 80 62 Z" fill="#66bb6a"/>
+  <path d="M26 62 Q50 38 74 62 Z" fill="#e63946"/>
+  <path d="M32 62 Q50 46 68 62 Z" fill="#ff8a80"/>
+  <ellipse cx="40" cy="54" rx="2.5" ry="4" fill="#2c1810"/>
+  <ellipse cx="60" cy="54" rx="2.5" ry="4" fill="#2c1810"/>
+  <ellipse cx="50" cy="59" rx="2.5" ry="4" fill="#2c1810"/>
+</svg>`;
+
+const SVG_POME = `<svg viewBox="0 0 100 100">
+  <path d="M50 6 Q54 -4 68 0 Q60 12 50 10 Z" fill="#8e0000"/>
+  <circle cx="50" cy="58" r="38" fill="#8e0000"/>
+  <circle cx="50" cy="58" r="33" fill="#c62828"/>
+  <circle cx="50" cy="58" r="28" fill="#e53935"/>
+  <circle cx="40" cy="48" r="4" fill="#8e0000"/>
+  <circle cx="60" cy="48" r="4" fill="#8e0000"/>
+  <circle cx="50" cy="60" r="4" fill="#8e0000"/>
+  <circle cx="42" cy="70" r="3" fill="#8e0000"/>
+  <circle cx="58" cy="70" r="3" fill="#8e0000"/>
+</svg>`;
+
+/* ===== تاس SVG ===== */
+function diceSVG(n){
+  const pips = {
+    1:[[50,50]],
+    2:[[30,30],[70,70]],
+    3:[[30,30],[50,50],[70,70]],
+    4:[[30,30],[70,30],[30,70],[70,70]],
+    5:[[30,30],[70,30],[50,50],[30,70],[70,70]],
+    6:[[30,30],[70,30],[30,50],[70,50],[30,70],[70,70]]
+  };
+  const dots = (pips[n]||pips[1]).map(([x,y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#8e0000"/>`).join('');
+  return `<svg viewBox="0 0 100 100">
+    <defs><linearGradient id="dgrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8e1"/><stop offset="100%" stop-color="#ffd700"/>
+    </linearGradient></defs>
+    <rect x="6" y="6" width="88" height="88" rx="18" fill="url(#dgrad)" stroke="#8e0000" stroke-width="5"/>
+    ${dots}
+  </svg>`;
+}
+
+/* =========================================================
+   ساخت صفحه مار و پله
+   ========================================================= */
+function buildBoard(){
+  const board = $('board');
+  board.innerHTML = '';
+
+  for(let n = 1; n <= 100; n++){
+    const c = document.createElement('div');
+    c.className = 'cell';
+    if(n === 100) c.classList.add('end');
+    const row = Math.floor((n - 1) / 10);
+    const off = (n - 1) % 10;
+    const gridRow = 10 - row;
+    const gridCol = row % 2 === 0 ? off + 1 : 10 - off;
+    c.style.gridRow = String(gridRow);
+    c.style.gridColumn = String(gridCol);
+    const label = document.createElement('span');
+    label.className = 'cell-num';
+    label.textContent = fa(n);
+    c.appendChild(label);
+    board.appendChild(c);
+  }
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'paths');
+  svg.setAttribute('viewBox', '0 0 1000 1000');
+  svg.setAttribute('preserveAspectRatio', 'none');
+
+  let markup = `<defs>
+    <linearGradient id="railGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8d6e63"/>
+      <stop offset="50%" stop-color="#d4a373"/>
+      <stop offset="100%" stop-color="#8d6e63"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>`;
+
+  for(const [fromStr, to] of Object.entries(LADDERS)){
+    const from = +fromStr;
+    const a = position(from), b = position(to);
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const len = Math.hypot(dx, dy);
+    const px = -dy / len * 15, py = dx / len * 15;
+    markup += `<g class="ladder">`;
+    for(const side of [-1, 1]){
+      markup += `<line x1="${a.x + side*px}" y1="${a.y + side*py}" x2="${b.x + side*px}" y2="${b.y + side*py}"
+        stroke="url(#railGrad)" stroke-width="9" stroke-linecap="round" filter="url(#glow)">
+        <animate attributeName="stroke-width" values="9;12;9" dur="2.5s" repeatCount="indefinite"/>
+      </line>`;
+    }
+    const rungCount = Math.floor(len / 60);
+    for(let i = 1; i < rungCount; i++){
+      const t = i / rungCount;
+      const rx = a.x + dx * t, ry = a.y + dy * t;
+      markup += `<line x1="${rx - px}" y1="${ry - py}" x2="${rx + px}" y2="${ry + py}"
+        stroke="#ffd700" stroke-width="5" stroke-linecap="round"/>`;
+    }
+    markup += `<circle cx="${a.x}" cy="${a.y}" r="10" fill="#ffe16d" stroke="#8d6e63" stroke-width="2.5"/>`;
+    markup += `<circle cx="${b.x}" cy="${b.y}" r="10" fill="#ffe16d" stroke="#8d6e63" stroke-width="2.5"/>`;
+    markup += `</g>`;
+  }
+
+  for(const [fromStr, to] of Object.entries(SNAKES)){
+    const from = +fromStr;
+    const a = position(from), b = position(to);
+    const bend = from % 2 ? 90 : -90;
+    const d = `M ${a.x} ${a.y} C ${a.x + bend} ${a.y + 80}, ${b.x - bend} ${b.y - 80}, ${b.x} ${b.y}`;
+    markup += `<g class="snake">
+      <path d="${d}" fill="none" stroke="#5d1049" stroke-width="26" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="#8d4378" stroke-width="22" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="#f5a5b1" stroke-width="14" stroke-linecap="round" stroke-dasharray="14 8">
+        <animate attributeName="stroke-dashoffset" from="0" to="44" dur="1.6s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="${a.x}" cy="${a.y}" r="22" fill="#ee8099" stroke="#803c70" stroke-width="3"/>
+      <circle cx="${a.x - 8}" cy="${a.y - 6}" r="3.5" fill="#2c1810"/>
+      <circle cx="${a.x + 8}" cy="${a.y - 6}" r="3.5" fill="#2c1810"/>
+      <circle cx="${a.x - 8}" cy="${a.y - 7}" r="1.3" fill="#fff"/>
+      <circle cx="${a.x + 8}" cy="${a.y - 7}" r="1.3" fill="#fff"/>
+      <path d="M ${a.x - 8} ${a.y + 8} Q ${a.x} ${a.y + 14} ${a.x + 8} ${a.y + 8}" fill="none" stroke="#653454" stroke-width="2"/>
+      <path d="M ${a.x - 2} ${a.y + 12} L ${a.x - 4} ${a.y + 22} L ${a.x - 1} ${a.y + 14} M ${a.x + 2} ${a.y + 12} L ${a.x + 4} ${a.y + 22} L ${a.x + 1} ${a.y + 14}" fill="#e91e63" stroke="#b71c1c" stroke-width="1">
+        <animate attributeName="d" values="M ${a.x - 2} ${a.y + 12} L ${a.x - 4} ${a.y + 22} L ${a.x - 1} ${a.y + 14} M ${a.x + 2} ${a.y + 12} L ${a.x + 4} ${a.y + 22} L ${a.x + 1} ${a.y + 14};M ${a.x - 2} ${a.y + 12} L ${a.x - 6} ${a.y + 18} L ${a.x - 1} ${a.y + 14} M ${a.x + 2} ${a.y + 12} L ${a.x + 6} ${a.y + 18} L ${a.x + 1} ${a.y + 14};M ${a.x - 2} ${a.y + 12} L ${a.x - 4} ${a.y + 22} L ${a.x - 1} ${a.y + 14} M ${a.x + 2} ${a.y + 12} L ${a.x + 4} ${a.y + 22} L ${a.x + 1} ${a.y + 14}" dur="1s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="${b.x}" cy="${b.y}" r="9" fill="#f7cfdb" stroke="#803c70" stroke-width="2.5"/>
+    </g>`;
+  }
+
+  svg.innerHTML = markup;
+  board.insertBefore(svg, board.firstChild);
+
+  for(const [cellStr, type] of Object.entries(CHAMP_CELLS)){
+    const cell = +cellStr;
+    const p = position(cell);
+    const deco = document.createElement('div');
+    deco.className = 'champ-deco';
+    deco.style.left = (p.x / 10) + '%';
+    deco.style.top = (p.y / 10) + '%';
+    deco.innerHTML = type === 'melon' ? SVG_MELON : SVG_POME;
+    board.appendChild(deco);
+  }
+
+  const tokens = document.createElement('div');
+  tokens.id = 'tokens';
+  tokens.className = 'tokens';
+  board.appendChild(tokens);
+}
+
+/* =========================================================
+   مهره‌ها — ۴ نوع
+   ========================================================= */
+function tokenSVGFor(player){
+  if(player.gender === 'boy'){
+    return player.theme === 'red' ? BOY_RED : BOY_GREEN;
+  } else {
+    return player.theme === 'red' ? GIRL_RED : GIRL_GREEN;
+  }
+}
+
+function renderTokens(){
+  const tokens = $('tokens');
+  if(!tokens) return;
+  tokens.innerHTML = '';
+  players.forEach((p, i) => {
+    const el = document.createElement('div');
+    el.className = 'token';
+    el.id = 'token-' + i;
+    el.innerHTML = tokenSVGFor(p);
+    tokens.appendChild(el);
+  });
+  placeTokens();
+}
+
+function placeTokens(){
+  const waiting = [];
+  players.forEach((p, i) => {
+    const el = $('token-' + i);
+    if(!el) return;
+    if(p.pos === 0){
+      el.style.opacity = '0';
+      waiting.push((p.theme === 'red' ? '🔴' : '🟢') + ' ' + p.name);
+    } else {
+      el.style.opacity = '1';
+      const point = position(p.pos);
+      el.style.left = (point.x / 10) + '%';
+      el.style.top = (point.y / 10) + '%';
+    }
+  });
+  $('waiting-tokens').textContent = waiting.join('  ·  ') || '—';
+}
+
+function renderStats(){
+  $('turn-name').textContent = players[turn].name;
+  const wrap = $('player-stats');
+  wrap.innerHTML = '';
+  players.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'player-card' + (i === turn ? ' active' : '');
+    const color = p.theme === 'red' ? '#c62828' : '#2e7d32';
+    card.innerHTML = `<span class="dot" style="background:${color};"></span>
+      <strong>${p.name}</strong>
+      <div style="margin-top:4px; font-size:.85rem;">خانهٔ ${fa(p.pos)} · درست: ${fa(p.correct)} از ${fa(p.answered)}</div>`;
+    wrap.appendChild(card);
+  });
+}
+
+/* =========================================================
+   شروع
+   ========================================================= */
+function begin(){
+  const n1 = $('p1-name').value.trim();
+  const n2 = $('p2-name').value.trim();
+  if(!n1 || (playerCount === 2 && !n2)){
+    $('setup-err').textContent = 'لطفاً نام بازیکن(ها) را وارد کن.'; return;
+  }
+  if(!selectedTables.size){
+    $('setup-err').textContent = 'دست‌کم یک جدول ضرب انتخاب کن.'; return;
+  }
+  if(!selectedTopics.size){
+    $('setup-err').textContent = 'دست‌کم یک موضوع انتخاب کن.'; return;
+  }
+  $('setup-err').textContent = '';
+
+  players = [
+    {name: n1, pos: 0, correct: 0, answered: 0, gender: p1Gender, theme: 'red'},
+    ...(playerCount === 2 ? [{name: n2, pos: 0, correct: 0, answered: 0, gender: p2Gender, theme: 'green'}] : [])
+  ];
+  missed = new Map(); lastKey = ''; turnNumber = 0; turn = 0; roll = 1;
+  question = null; phase = 'ready'; chosenFal = null;
+
+  $('dice').innerHTML = diceSVG(1);
+  $('game-msg').textContent = 'تاس را بریز و به سؤال جواب بده!';
+  $('roll-btn').disabled = false;
+
+  renderTokens(); renderStats();
+  showView('game-view');
+}
+$('start-btn').onclick = begin;
+
+/* =========================================================
+   بانک سؤالات
+   ========================================================= */
+function makeMul(){
+  const tables = [...selectedTables];
+  const t = tables[Math.floor(Math.random() * tables.length)];
+  const b = Math.floor(Math.random() * 10) + 1;
+  return {
+    type: 'mul',
+    display: `${fa(t)} × ${fa(b)} = ؟`,
+    correct: t * b,
+    isFrac: false, isText: false, isPercent: false, isHTML: false,
+    key: 'mul:' + t + ':' + b,
+    explanation: `${fa(t)} × ${fa(b)} = ${fa(t * b)}`
+  };
+}
+
+function makeDiv(){
+  const tables = [...selectedTables];
+  const t = tables[Math.floor(Math.random() * tables.length)];
+  const b = Math.floor(Math.random() * 10) + 1;
+  const prod = t * b;
+  return {
+    type: 'div',
+    display: `${fa(prod)} ÷ ${fa(t)} = ؟`,
+    correct: b,
+    isFrac: false, isText: false, isPercent: false, isHTML: false,
+    key: 'div:' + prod + ':' + t,
+    explanation: `${fa(prod)} ÷ ${fa(t)} = ${fa(b)} (چون ${fa(t)} × ${fa(b)} = ${fa(prod)})`
+  };
+}
+
+/* --- بانک درصد --- */
+const PCT_POOL = (function(){
+  const result = [];
+  const dens = [2,4,5,8,10,16,20,25,40,50,100];
+  for(const d of dens){
+    for(let n = 1; n < d; n++){
+      const pct = (n / d) * 100;
+      const r = Math.round(pct * 100) / 100;
+      if(Math.abs(pct - r) < 0.001){
+        result.push({n, d, pct: r});
+      }
+    }
+  }
+  return result;
+})();
+
+function makePercentFromFraction(){
+  const q = PCT_POOL[Math.floor(Math.random() * PCT_POOL.length)];
+  return {
+    type: 'percent',
+    isFrac: false, isText: false, isPercent: true, isHTML: true,
+    display: `کسر ${frac(q.n, q.d)} چند درصد است؟`,
+    correct: q.pct,
+    key: 'pctf:' + q.n + '/' + q.d,
+    explanation: `${frac(q.n, q.d)} = ${fa(q.pct)}٪`
+  };
+}
+
+function makePercentOf(){
+  const pcts = [5,10,20,25,30,40,50,60,75,80];
+  const bases = [20,40,50,60,80,100,120,200,400,500];
+  const p = pcts[Math.floor(Math.random() * pcts.length)];
+  const base = bases[Math.floor(Math.random() * bases.length)];
+  return {
+    type: 'percent',
+    isFrac: false, isText: false, isPercent: false, isHTML: false,
+    display: `${fa(p)}٪ از ${fa(base)} چند است؟`,
+    correct: (p * base) / 100,
+    key: 'pctof:' + p + ':' + base,
+    explanation: `${fa(p)}٪ از ${fa(base)} = ${fa((p * base) / 100)}`
+  };
+}
+
+/* --- کسر مساوی با مقایسه ضرب متقاطع --- */
+function makeFractionEq(){
+  const bases = [[1,2],[1,3],[2,3],[3,4],[2,5],[3,5],[1,4],[4,5],[5,6],[1,5],[2,7],[3,7],[2,9],[3,8],[5,8]];
+  const [bn, bd] = bases[Math.floor(Math.random() * bases.length)];
+  const k = 2 + Math.floor(Math.random() * 3);
+  const cn = bn * k, cd = bd * k;
+  const correct = {n: cn, d: cd};
+
+  const wrongs = [];
+  let tries = 0;
+  while(wrongs.length < 3 && tries < 500){
+    tries++;
+    const n = Math.floor(Math.random() * 18) + 1;
+    const d = Math.floor(Math.random() * 18) + 2;
+    if(n * bd === bn * d) continue;                     // معادل — رد
+    if(n === cn && d === cd) continue;                  // تکراری
+    if(wrongs.some(w => w.n === n && w.d === d)) continue;
+    if(wrongs.some(w => w.n * d === n * w.d)) continue; // معادلِ غلط‌های قبلی
+    wrongs.push({n, d});
+  }
+
+  return {
+    type: 'fraction',
+    isFrac: true, isText: false, isPercent: false, isHTML: true,
+    display: `کدام کسر با ${frac(bn, bd)} مساوی است؟`,
+    correct: correct,
+    options: [correct, ...wrongs],
+    key: 'frac:' + bn + '/' + bd,
+    explanation: `${frac(cn, cd)} = ${frac(bn, bd)} (ضرب صورت و مخرج در ${fa(k)})`
+  };
+}
+
+function makeRatioEq(){
+  const bases = [[1,2],[1,3],[2,3],[3,4],[2,5],[3,5],[1,4],[4,5],[5,6],[2,7],[3,7],[5,7],[3,8],[5,8],[4,9]];
+  const [bn, bd] = bases[Math.floor(Math.random() * bases.length)];
+  const k = 2 + Math.floor(Math.random() * 3);
+  const cn = bn * k, cd = bd * k;
+  const correct = {n: cn, d: cd};
+
+  const wrongs = [];
+  let tries = 0;
+  while(wrongs.length < 3 && tries < 500){
+    tries++;
+    const n = Math.floor(Math.random() * 18) + 1;
+    const d = Math.floor(Math.random() * 18) + 2;
+    if(n * bd === bn * d) continue;
+    if(n === cn && d === cd) continue;
+    if(wrongs.some(w => w.n === n && w.d === d)) continue;
+    if(wrongs.some(w => w.n * d === n * w.d)) continue;
+    wrongs.push({n, d});
+  }
+
+  return {
+    type: 'ratio',
+    isFrac: true, isText: false, isPercent: false, isHTML: true,
+    display: `کدام نسبت با ${frac(bn, bd)} مساوی است؟`,
+    correct: correct,
+    options: [correct, ...wrongs],
+    key: 'ratio:' + bn + '/' + bd,
+    explanation: `${frac(cn, cd)} = ${frac(bn, bd)} (ضرب صورت و مخرج در ${fa(k)})`
+  };
+}
+
+function chooseQuestion(){
+  const topics = [...selectedTopics];
+  const t = topics[Math.floor(Math.random() * topics.length)];
+  let q, tries = 0;
+  do {
+    switch(t){
+      case 'mul': q = makeMul(); break;
+      case 'div': q = makeDiv(); break;
+      case 'percent':
+        q = Math.random() < 0.6 ? makePercentFromFraction() : makePercentOf();
+        break;
+      case 'fraction': q = makeFractionEq(); break;
+      case 'ratio': q = makeRatioEq(); break;
+      default: q = makeMul();
+    }
+    tries++;
+  } while(q.key === lastKey && tries < 5);
+  lastKey = q.key;
+  return q;
+}
+
+/* --- گزینه‌های عددی --- */
+function buildNumberOptions(q){
+  const right = q.correct;
+  const seen = new Set([right]);
+  const opts = [right];
+  const near = q.isPercent
+    ? [5, 10, 15, 2, 1, 20, 25, 50]
+    : [1, 2, 3, 5, 10];
+  for(const d of near){
+    if(opts.length >= 4) break;
+    for(const sign of [-1, 1]){
+      const cand = Math.round((right + sign * d) * 100) / 100;
+      if(cand > 0 && cand <= (q.isPercent ? 100 : 200) && !seen.has(cand)){
+        seen.add(cand); opts.push(cand);
+        if(opts.length >= 4) break;
+      }
+    }
+  }
+  while(opts.length < 4){
+    const c = Math.round((right + Math.floor(Math.random() * 40) - 20) * 100) / 100;
+    if(c > 0 && !seen.has(c)){ seen.add(c); opts.push(c); }
+  }
+  return opts.sort(() => Math.random() - 0.5);
+}
+
+/* =========================================================
+   نمایش سؤال
+   ========================================================= */
+function openQuestion(q, isPractice = false){
+  question = q;
+  phase = isPractice ? 'practice-q' : 'q';
+  $('q-context').textContent = isPractice
+    ? `تمرین دوباره ${fa(practiceIndex+1)}/${fa(practiceKeys.length)}`
+    : `تاس: ${fa(roll)} · نوبت ${players[turn].name}`;
+
+  if(q.isHTML) $('q-expression').innerHTML = q.display;
+  else $('q-expression').textContent = q.display;
+
+  $('q-feedback').hidden = true;
+  $('q-continue').hidden = true;
+  $('q-options').innerHTML = '';
+
+  let opts;
+  if(q.isFrac){
+    opts = [...q.options].sort(() => Math.random() - 0.5);
+  } else {
+    opts = buildNumberOptions(q);
+  }
+
+  opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option';
+    btn._opt = opt;
+    if(q.isFrac){
+      btn.innerHTML = frac(opt.n, opt.d);
+    } else if(q.isPercent){
+      btn.textContent = fa(opt) + '٪';
+    } else {
+      btn.textContent = fa(opt);
+    }
+    btn.addEventListener('click', () => answer(opt, isPractice));
+    $('q-options').appendChild(btn);
+  });
+
+  $('question-overlay').hidden = false;
+}
+
+/* =========================================================
+   پاسخ
+   ========================================================= */
+async function answer(val, isPractice){
+  if(phase !== (isPractice ? 'practice-q' : 'q')) return;
+  const q = question;
+  const good = q.isFrac ? isFracEqual(val, q.correct) : (val === q.correct);
+
+  $('q-options').querySelectorAll('.option').forEach(btn => {
+    btn.disabled = true;
+    const opt = btn._opt;
+    let isRight = q.isFrac ? isFracEqual(opt, q.correct) : (opt === q.correct);
+    let isPicked = q.isFrac ? isFracEqual(opt, val) : (opt === val);
+    if(isRight) btn.classList.add('correct');
+    else if(isPicked) btn.classList.add('wrong');
+  });
+
+  const fb = $('q-feedback');
+  fb.hidden = false;
+  let correctDisplay;
+  if(q.isFrac) correctDisplay = frac(q.correct.n, q.correct.d);
+  else if(q.isPercent) correctDisplay = fa(q.correct) + '٪';
+  else correctDisplay = fa(q.correct);
+
+  if(isPractice){
+    phase = 'practice-fb';
+    fb.className = 'feedback ' + (good ? 'ok' : 'no');
+    fb.innerHTML = good
+      ? `✅ آفرین! درست گفتی! ${q.explanation}`
+      : `❌ اشکالی نداره! پاسخ درست: ${correctDisplay} — ${q.explanation}`;
+    $('q-continue').hidden = false;
+    return;
+  }
+
+  const player = players[turn];
+  player.answered++;
+
+  if(good){
+    player.correct++;
+    phase = 'moving';
+    fb.className = 'feedback ok';
+    fb.innerHTML = `✅ آفرین! درست گفتی! ${q.explanation}`;
+    sound('correct');
+    renderStats();
+    await pause(900);
+    $('question-overlay').hidden = true;
+    await movePlayer(player);
+  } else {
+    phase = 'wrong-fb';
+    fb.className = 'feedback no';
+    fb.innerHTML = `❌ اشکالی نداره! پاسخ درست: ${correctDisplay} — ${q.explanation}`;
+    if(!missed.has(q.key)) missed.set(q.key, {q, count: 0});
+    missed.get(q.key).count++;
+    sound('wrong');
+    renderStats();
+    $('q-continue').hidden = false;
+  }
+}
+
+/* =========================================================
+   حرکت مهره
+   ========================================================= */
+async function movePlayer(player){
+  const dest = Math.min(100, player.pos + roll);
+  const tokenEl = $('token-' + turn);
+
+  while(player.pos < dest){
+    player.pos++;
+    placeTokens();
+    await pause(220);
+  }
+
+  if(player.pos >= 100){
+    endGame();
+    return;
+  }
+
+  if(CHAMP_CELLS[player.pos]){
+    const msg = CHAMP_CELLS[player.pos] === 'melon'
+      ? '🍉 ادامه بده قهرمان!'
+      : '🍎 ادامه بده قهرمان!';
+    $('game-msg').textContent = msg;
+    sound('correct');
+    await pause(900);
+  }
+
+  const jump = LADDERS[player.pos] ?? SNAKES[player.pos];
+  if(jump){
+    const isLadder = jump > player.pos;
+    $('game-msg').textContent = isLadder
+      ? '🪜 از نردبان بالا رفتی!'
+      : '🐍 مار بامزه پایینت آورد!';
+    await pause(450);
+
+    if(isLadder) tokenEl?.classList.add('climb');
+    else tokenEl?.classList.add('eat');
+
+    await animateJump(player, jump);
+    tokenEl?.classList.remove('climb', 'eat');
+
+    player.pos = jump;
+    placeTokens();
+    tokenEl?.classList.add('bounce');
+    setTimeout(() => tokenEl?.classList.remove('bounce'), 500);
+    sound(isLadder ? 'correct' : 'wrong');
+    await pause(600);
+  }
+
+  finishTurn();
+}
+
+async function animateJump(player, target){
+  const start = player.pos;
+  const steps = Math.min(8, Math.abs(target - start));
+  const inc = (target - start) / steps;
+  for(let i = 1; i <= steps; i++){
+    player.pos = Math.round(start + inc * i);
+    placeTokens();
+    await pause(150);
+  }
+  player.pos = target;
+  placeTokens();
+}
+
+function finishTurn(){
+  turn = (turn + 1) % players.length;
+  phase = 'ready';
+  $('roll-btn').disabled = false;
+  renderStats();
+  $('game-msg').textContent = players.length === 2
+    ? `نوبت ${players[turn].name} است؛ تاس را بریز!`
+    : 'دوباره تاس را بریز!';
+}
+
+$('q-continue').onclick = () => {
+  if(phase === 'wrong-fb'){
+    $('question-overlay').hidden = true;
+    finishTurn();
+  } else if(phase === 'practice-fb'){
+    $('question-overlay').hidden = true;
+    practiceIndex++;
+    if(practiceIndex < practiceKeys.length){
+      openQuestion(practiceKeys[practiceIndex], true);
+    } else {
+      phase = 'ready';
+    }
+  }
+};
+
+/* =========================================================
+   تاس
+   ========================================================= */
+$('roll-btn').onclick = async () => {
+  if(phase !== 'ready') return;
+  phase = 'rolling';
+  $('roll-btn').disabled = true;
+  $('game-msg').textContent = '';
+  const dice = $('dice');
+  dice.classList.remove('rolling');
+  void dice.offsetWidth;
+  dice.classList.add('rolling');
+  sound('roll');
+
+  const interval = setInterval(() => {
+    dice.innerHTML = diceSVG(Math.floor(Math.random() * 6) + 1);
+  }, 100);
+
+  await pause(850);
+  clearInterval(interval);
+  roll = Math.floor(Math.random() * 6) + 1;
+  dice.innerHTML = diceSVG(roll);
+  dice.classList.remove('rolling');
+  turnNumber++;
+  openQuestion(chooseQuestion());
+};
+
+/* =========================================================
+   پایان → فال حافظ
+   ========================================================= */
+function endGame(){
+  phase = 'ended';
+  $('roll-btn').disabled = true;
+  const winner = players[turn];
+  hafezMode = 'post-win';
+
+  $('winner-banner').hidden = false;
+  $('winner-text').textContent = `برنده: ${winner.name} 🎉`;
+  $('report-btn').hidden = true;
+  $('back-hafez-btn').hidden = true;
+  $('restart-after-win').hidden = true;
+  $('hafez-result').hidden = true;
+  $('spin-btn').disabled = false;
+  $('hafez-subtitle').textContent = 'گردونه را بچرخان تا فال حافظت را بگیری!';
+
+  showView('hafez-view');
+  sound('win');
+}
+
+/* =========================================================
+   گردونه فال حافظ
+   ========================================================= */
+const HAFEZ_FALS = [
+  {title:'غزل ۱', verse:'الا یا ایها الساقی ادر کأساً و ناولها\nکه عشق آسان نمود اول ولی افتاد مشکل‌ها', meaning:'دل به کارهای بزرگ بده؛ اولش سخت است اما پایانش شیرین خواهد بود.'},
+  {title:'غزل ۲', verse:'اگر آن ترک شیرازی به دست آرد دل ما را\nبه خال هندویش بخشم سمرقند و بخارا را', meaning:'برای رسیدن به آرزوهایت باید مهربان و بخشنده باشی.'},
+  {title:'غزل ۳', verse:'صبا به لطف بگو آن غزال رعنا را\nکه سر به کوه و بیابان تو داده‌ای ما را', meaning:'پیام دوستی و محبت را به دیگران برسان.'},
+  {title:'غزل ۴', verse:'دل می‌رود ز دستم صاحبدلان خدا را\nدردا که راز پنهان خواهد شد آشکارا', meaning:'مراقب رازها و احساسات خود باش و صبور باش.'},
+  {title:'غزل ۵', verse:'یوسف گمگشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور', meaning:'ناراحت نباش؛ روزهای خوب و شاد در راه است.'},
+  {title:'غزل ۶', verse:'رسید مژده که ایام غم نخواهد ماند\nچنان نماند چنین نیز هم نخواهد ماند', meaning:'مشکلات موقتی هستند و به زودی شادی جای آن‌ها را می‌گیرد.'},
+  {title:'غزل ۷', verse:'سینه مالامال درد است ای دریغا مرهمی\nدل ز تنهایی به جان آمد خدا را همدمی', meaning:'با دوستان و خانواده‌ات بیشتر وقت بگذران تا دل‌تنگ نشوی.'},
+  {title:'غزل ۸', verse:'دوش دیدم که ملائک در میخانه زدند\nگل آدم بسرشتند و به پیمانه زدند', meaning:'انسان موجودی ارزشمند و آفریده خداست؛ قدر خودت را بدان.'},
+  {title:'غزل ۹', verse:'باغبان گر پنج روزی صحبت گل بایدش\nبر جفای خار هجران صبر بلبل بایدش', meaning:'برای رسیدن به موفقیت باید صبر و تلاش داشته باشی.'},
+  {title:'غزل ۱۰', verse:'دوش وقت سحر از غصه نجاتم دادند\nواندر آن ظلمت شب آب حیاتم دادند', meaning:'در سخت‌ترین لحظه‌ها هم امیدی هست؛ ناامید نشو.'}
+];
+
+let wheelBuilt = false;
+let currentRotation = 0;
+
+function buildWheel(){
+  if(wheelBuilt) return;
+  wheelBuilt = true;
+  const wheel = $('wheel');
+  const CX = 50, CY = 50, R = 39;
+  for(let i = 1; i <= 10; i++){
+    const angle = (i - 1) * 36 + 18;
+    const rad = (angle - 90) * Math.PI / 180;
+    const x = CX + Math.cos(rad) * R;
+    const y = CY + Math.sin(rad) * R;
+    const num = document.createElement('div');
+    num.className = 'wheel-num';
+    num.textContent = fa(i);
+    num.style.left = x + '%';
+    num.style.top = y + '%';
+    num.style.transform = 'translate(-50%, -50%)';
+    wheel.appendChild(num);
+  }
+  const center = document.createElement('div');
+  center.className = 'wheel-center';
+  center.textContent = '🍉 یلدا';
+  wheel.appendChild(center);
+}
+
+function spinWheel(){
+  buildWheel();
+  const wheel = $('wheel');
+  const btn = $('spin-btn');
+  btn.disabled = true;
+
+  const spins = 5 + Math.floor(Math.random() * 3);
+  const randomAngle = Math.floor(Math.random() * 360);
+  currentRotation += spins * 360 + randomAngle;
+  wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+  setTimeout(() => {
+    const normalized = ((-currentRotation % 360) + 360) % 360;
+    const falIndex = Math.floor(normalized / 36) % 10;
+    chosenFal = HAFEZ_FALS[falIndex];
+
+    const resultEl = $('hafez-result');
+    resultEl.hidden = false;
+    resultEl.innerHTML = `
+      <h3>🍉 فال حافظ برای تو (${chosenFal.title}) 🍉</h3>
+      <div class="verse">${chosenFal.verse.replace(/\n/g, '<br>')}</div>
+      <div class="meaning">💡 پیام فال: ${chosenFal.meaning}</div>
+    `;
+
+    if(hafezMode === 'post-win'){
+      $('report-btn').hidden = false;
+      $('restart-after-win').hidden = false;
+    } else {
+      $('back-hafez-btn').hidden = false;
+    }
+    btn.disabled = false;
+    sound('win');
+  }, 3700);
+}
+$('spin-btn').onclick = spinWheel;
+
+/* =========================================================
+   کارنامه
+   ========================================================= */
+$('report-btn').onclick = () => {
+  const totalCorrect = players.reduce((s, p) => s + p.correct, 0);
+  const totalAnswered = players.reduce((s, p) => s + p.answered, 0);
+  const pct = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+  $('rep-name').textContent = 'دانش‌آموز: ' + players.map(p => p.name).join(' و ');
+  $('rep-total').textContent = `${fa(totalCorrect)} از ${fa(totalAnswered)}`;
+  $('rep-percent').textContent = `درصد موفقیت: ${fa(pct)}٪`;
+
+  $('rep-breakdown').innerHTML = players.map((p, i) => `
+    <div class="rb-card">
+      <span class="rbi">${p.gender === 'boy' ? '👦' : '👧'}</span>
+      <div>${p.name}</div>
+      <div class="rb-score">${fa(p.correct)} از ${fa(p.answered)}</div>
+    </div>
+  `).join('');
+
+  if(chosenFal){
+    $('rep-hafez').hidden = false;
+    $('rep-hafez').innerHTML = `
+      <h4 style="font-family:'Noto Nastaliq Urdu',cursive; color:var(--yald-red-dark); font-size:1rem; margin:0 0 6px; text-align:center;">🍉 فال حافظ تو (${chosenFal.title})</h4>
+      <div style="font-family:'Noto Nastaliq Urdu',cursive; font-size:.95rem; line-height:2; text-align:center; color:#4e342e;">${chosenFal.verse.replace(/\n/g, '<br>')}</div>
+    `;
+  }
+
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  $('rep-date').innerHTML = `۳۰ آذر ۱۴۰۵<br>ساعت ${fa(hh)}:${fa(mm)}`;
+
+  showView('report-view');
+  sound('win');
+};
+
+$('print-btn').onclick = () => window.print();
+$('back-to-win').onclick = () => showView('hafez-view');
+
+/* =========================================================
+   راهنما و تأیید
+   ========================================================= */
+$('help-btn').onclick = () => { $('help-overlay').hidden = false; };
+$('close-help').onclick = () => { $('help-overlay').hidden = true; };
+
+function confirmAsk(action, msg){
+  if(['rolling','moving','q','wrong-fb','practice-q','practice-fb'].includes(phase)) return;
+  confirmAction = action;
+  $('confirm-msg').textContent = msg;
+  $('confirm-overlay').hidden = false;
+}
+$('confirm-no').onclick = () => { $('confirm-overlay').hidden = true; confirmAction = null; };
+$('confirm-yes').onclick = () => {
+  const a = confirmAction;
+  $('confirm-overlay').hidden = true;
+  confirmAction = null;
+  if(a === 'restart') begin();
+  else if(a === 'home'){ phase = 'start'; showView('start-view'); }
+};
+$('restart-btn').onclick = () => confirmAsk('restart', 'بازی از ابتدا شروع شود؟');
+$('home-btn').onclick = () => confirmAsk('home', 'از بازی خارج شویم؟');
+$('restart-after-win').onclick = () => confirmAsk('restart', 'بازی از ابتدا شروع شود؟');
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if(!$('help-overlay').hidden) $('help-overlay').hidden = true;
+    else if(!$('confirm-overlay').hidden) $('confirm-no').click();
+  }
+});
+
+/* ===== راه‌اندازی ===== */
+buildBoard();
+buildWheel();
+$('dice').innerHTML = diceSVG(1);
+</script>
+</body>
+</html>
